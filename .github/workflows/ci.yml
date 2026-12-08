@@ -1,15 +1,6 @@
 name: ci
 
-# ============================================================================
-# CANONICAL CI — IDENTICAL across every scitex ecosystem repo.
-# Synced by `scitex-dev ecosystem sync-workflows`; do not edit per-repo (drift
-# is reverted). Package-agnostic — the package name is derived from the
-# checkout, so there is nothing to substitute here.
-#
-# Runner: the self-hosted Spartan CPU runner (label spartan-cpu).
-# Deps: installed per run with `uv` (cached) — `.[all,dev]` so every repo's
-# optional deps are present; no baked-SIF completeness to maintain.
-# ============================================================================
+# Keep the direct job names aligned with the required GitHub checks.
 
 on:
   pull_request:
@@ -20,6 +11,9 @@ on:
     - cron: "0 17 * * *" # nightly 17:00 UTC (~02:00 JST), off-peak
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -28,7 +22,7 @@ jobs:
   pytest-matrix:
     # Job name is a REQUIRED status check — keep verbatim fleet-wide.
     name: pytest-matrix-on-ubuntu-py${{ matrix.python-version }}
-    runs-on: [self-hosted, Linux, X64, spartan-cpu]
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -43,11 +37,7 @@ jobs:
         run: |
           set -euo pipefail
           uv venv --python ${{ matrix.python-version }} .venv
-          uv pip install --python .venv/bin/python -e ".[all,dev]" \
-            || uv pip install --python .venv/bin/python -e ".[dev]" \
-            || uv pip install --python .venv/bin/python -e .
-          # kaleido/plotly image export needs Chrome; install best-effort (no-op for non-plotly repos)
-          yes | .venv/bin/plotly_get_chrome >/dev/null 2>&1 || true
+          uv pip install --python .venv/bin/python -e ".[all,dev]"
           PKG=$(basename "$(find src -maxdepth 1 -mindepth 1 -type d ! -name '*.egg-info' | sort | head -1)")
           .venv/bin/python -m pytest tests/ --cov="src/$PKG" --cov-report=xml --cov-report=term
       - name: Upload coverage to Codecov
@@ -60,7 +50,7 @@ jobs:
 
   import-smoke:
     name: import-smoke-on-ubuntu-py3-12
-    runs-on: [self-hosted, Linux, X64, spartan-cpu]
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -77,7 +67,7 @@ jobs:
 
   audit:
     name: audit
-    runs-on: [self-hosted, Linux, X64, spartan-cpu]
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -88,10 +78,7 @@ jobs:
         run: |
           set -euo pipefail
           uv venv --python 3.12 .venv
-          uv pip install --python .venv/bin/python -e ".[all,dev]" \
-            || uv pip install --python .venv/bin/python -e ".[dev]" \
-            || uv pip install --python .venv/bin/python -e .
-          uv pip install --python .venv/bin/python scitex-dev
+          uv pip install --python .venv/bin/python -e ".[all,dev]"
           # .venv/bin on PATH so audit-all's spawned `scitex-dev` subcommands resolve.
           export PATH="$PWD/.venv/bin:$PATH"
           DIST=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['name'])")
@@ -100,7 +87,7 @@ jobs:
 
   docs-sphinx:
     name: docs-sphinx
-    runs-on: [self-hosted, Linux, X64, spartan-cpu]
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -119,9 +106,7 @@ jobs:
             exit 0
           fi
           uv venv --python 3.12 .venv
-          uv pip install --python .venv/bin/python -e ".[docs]" \
-            || uv pip install --python .venv/bin/python -e ".[all,dev]" \
-            || { uv pip install --python .venv/bin/python -e .; uv pip install --python .venv/bin/python sphinx; }
+          uv pip install --python .venv/bin/python -e ".[docs]"
           CONFDIR=$(dirname "$CONF")
           # use the `sphinx-build` console script (not `python -m sphinx`) so the
           # auditor's PS-122 detects this workflow runs sphinx-build.
