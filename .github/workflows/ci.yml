@@ -74,6 +74,14 @@ jobs:
       runs_on: ${{ vars.CI_RUNS_ON || '["ubuntu-latest"]' }}
 
   rtd-sphinx-build:
-    uses: scitex-ai/.github/.github/workflows/rtd-sphinx-build.yml@cd4e545a20a1e35385ffe88f4a963ae3c500819b
+    # The callee's publish-sphinx-bundle / dev-original-sphinx jobs declare
+    # `contents: write` (+ `pull-requests: write`). A called workflow can only
+    # narrow the caller's token, so on a repo whose default workflow token is
+    # read-only the run fails at startup unless the caller grants these here.
+    # Fork PRs still receive a read-only token regardless.
+    permissions:
+      contents: write
+      pull-requests: write
+    uses:scitex-ai/.github/.github/workflows/rtd-sphinx-build.yml@cd4e545a20a1e35385ffe88f4a963ae3c500819b
     with:
       runs_on: ${{ vars.CI_RUNS_ON || '["ubuntu-latest"]' }}
