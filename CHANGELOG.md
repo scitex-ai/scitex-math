@@ -9,8 +9,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [0.1.1] - 2026-12-31
 
-- Find the parity helpers’ API reference on Read the Docs. Generated HTML,
-  fonts, and caches are excluded from the distribution.
+- Find the parity helpers’ API reference on Read the Docs and in the
+  bundled HTML docs. The bundle leaves out fonts and build caches.
 - PyPI releases use trusted publishing and require passing pull request checks.
 
 ## [0.1.0]

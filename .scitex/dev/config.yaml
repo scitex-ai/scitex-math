@@ -6,4 +6,3 @@ audit:
   root-whitelist:
     files:
       - codecov.yml   # Codecov project status config (CI badge target).
-      - MANIFEST.in  # Exclude generated Sphinx files from source distributions.
