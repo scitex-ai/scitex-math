@@ -7,6 +7,12 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-31
+
+- Find the parity helpers’ API reference on Read the Docs. Generated HTML,
+  fonts, and caches are excluded from the distribution.
+- PyPI releases use trusted publishing and require passing pull request checks.
+
 ## [0.1.0]
 
 - Initial release. Hosts `to_even` and `to_odd`, the integer-parity

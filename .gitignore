@@ -15,6 +15,7 @@ htmlcov/
 .venv/
 venv/
 docs/sphinx/_build/
+/src/scitex_math/_sphinx_html/
 docs/sphinx/api/
 *.swp
 .DS_Store

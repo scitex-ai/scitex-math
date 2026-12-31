@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scitex-math"
-version = "0.1.0"
+version = "0.1.1"
 description = "Mathematical utilities for the SciTeX ecosystem (parity helpers, etc.) — standalone module"
 readme = "README.md"
 license = "AGPL-3.0-only"
@@ -40,12 +40,16 @@ docs = [
 all = []
 
 [project.urls]
-Homepage = "https://github.com/ywatanabe1989/scitex-math"
-Repository = "https://github.com/ywatanabe1989/scitex-math"
+Homepage = "https://github.com/scitex-ai/scitex-math"
+Repository = "https://github.com/scitex-ai/scitex-math"
 Documentation = "https://scitex-math.readthedocs.io"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+exclude = ["scitex_math._sphinx_html", "scitex_math._sphinx_html.*"]
+
+[tool.setuptools.exclude-package-data]
+scitex_math = ["_sphinx_html/*", "_sphinx_html/.*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
