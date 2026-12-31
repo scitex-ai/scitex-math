@@ -16,8 +16,8 @@
 <p align="center">
   <a href="https://pypi.org/project/scitex-math/"><img src="https://img.shields.io/pypi/v/scitex-math.svg" alt="PyPI"></a>
   <a href="https://pypi.org/project/scitex-math/"><img src="https://img.shields.io/pypi/pyversions/scitex-math.svg" alt="Python"></a>
-  <a href="https://github.com/ywatanabe1989/scitex-math/actions/workflows/pytest-matrix-on-ubuntu-py3-11-3-12-3-13.yml"><img src="https://github.com/ywatanabe1989/scitex-math/actions/workflows/pytest-matrix-on-ubuntu-py3-11-3-12-3-13.yml/badge.svg" alt="Tests"></a>
-  <a href="https://codecov.io/gh/ywatanabe1989/scitex-math"><img src="https://img.shields.io/codecov/c/github/ywatanabe1989/scitex-math" alt="coverage"></a>
+  <a href="https://github.com/scitex-ai/scitex-math/actions/workflows/ci.yml"><img src="https://github.com/scitex-ai/scitex-math/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
+  <a href="https://codecov.io/gh/scitex-ai/scitex-math"><img src="https://img.shields.io/codecov/c/github/scitex-ai/scitex-math" alt="coverage"></a>
   <a href="https://www.gnu.org/licenses/agpl-3.0"><img src="https://img.shields.io/badge/license-AGPL_v3-blue.svg" alt="License: AGPL v3"></a>
 </p>
 <!-- scitex-badges:end -->
