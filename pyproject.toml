@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scitex-math"
-version = "0.1.1"
+version = "0.1.2"
 description = "Mathematical utilities for the SciTeX ecosystem (parity helpers, etc.) — standalone module"
 readme = "README.md"
 license = "AGPL-3.0-only"

@@ -7,6 +7,11 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.2] - 2027-01-01
+
+- Release files are now built in an environment without network access.
+  The code is unchanged.
+
 ## [0.1.1] - 2026-12-31
 
 - Find the parity helpers’ API reference on Read the Docs and in the
