@@ -9,4 +9,3 @@ Mathematical utilities (parity helpers, ...) extracted from
    :caption: Contents:
 
    api
-

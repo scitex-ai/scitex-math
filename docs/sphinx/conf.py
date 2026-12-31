@@ -12,7 +12,7 @@ author = "Yusuke Watanabe"
 try:
     from scitex_math import __version__ as release
 except ImportError:
-    release = "0.1.0"
+    release = "0.1.1"
 
 extensions = [
     "sphinx.ext.autodoc",
